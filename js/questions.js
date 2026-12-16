@@ -140,9 +140,9 @@
     // Real-time questions history & delivery status
     const unsubQuestions = db.collection('interviewQuestions')
       .where('interviewId', '==', interviewId)
-      .orderBy('sentAt', 'asc')
       .onSnapshot((snap) => {
-        const items = snap.docs.map((d) => d.data());
+        const items = snap.docs.map((d) => d.data())
+          .sort((a, b) => global.VyronixUI.tsToMillis(a.sentAt) - global.VyronixUI.tsToMillis(b.sentAt));
         const activeQ = [...items].reverse().find((q) => q.status === 'active');
         currentActiveQuestionId = activeQ ? activeQ.questionId : null;
 
