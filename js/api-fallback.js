@@ -650,11 +650,10 @@
         await sessionRef.update({
           candidateAuthUid: auth.currentUser.uid,
           tokenHashProof: tokenHash,
-          status: 'verified',
           updatedAt: serverTimestamp()
         });
       } catch (e) {
-        // Might already be bound or live; read will confirm access
+        // Ignore only if this user already has read access (e.g. admin testing or already bound)
       }
 
       const [sessionSnap, sigSnap, terms] = await Promise.all([
@@ -667,6 +666,11 @@
       const sessionData = sessionSnap.data();
       if (sessionData.status === 'cancelled') throw new Error('This interview session has been cancelled.');
       if (sessionData.status === 'completed') throw new Error('This interview session has already been completed.');
+
+      if (sessionData.status === 'waiting') {
+        await sessionRef.update({ status: 'verified', updatedAt: serverTimestamp() }).catch(() => {});
+        sessionData.status = 'verified';
+      }
 
       return {
         customToken: null,
