@@ -117,6 +117,11 @@
 
     function startDraw(e) {
       e.preventDefault();
+      if (!hasInk) resizeCanvas();
+      ctx.strokeStyle = '#3987F5';
+      ctx.lineWidth = 2.6;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
       drawing = true;
       const pos = getPos(e);
       ctx.beginPath();
