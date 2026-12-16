@@ -265,9 +265,9 @@
       // Real-time Warning History & Activity Timeline
       db.collection('interviewEvents')
         .where('interviewId', '==', interviewId)
-        .orderBy('timestamp', 'desc')
         .onSnapshot((snap) => {
-          const events = snap.docs.map((d) => d.data());
+          const events = snap.docs.map((d) => d.data())
+            .sort((a, b) => global.VyronixUI.tsToMillis(b.timestamp) - global.VyronixUI.tsToMillis(a.timestamp));
           const warnings = events.filter((e) => e.category === 'integrity' || e.eventType === 'admin_warning' || e.severity === 'critical');
 
           const warnList = document.getElementById('warning-history-list');
