@@ -103,14 +103,19 @@
 
     try {
       const [intSnap, evtSnap, appSnap] = await Promise.all([
-        db.collection('interviews').where('candidateId', '==', candidateId).orderBy('createdAt', 'desc').get(),
-        db.collection('interviewEvents').where('candidateId', '==', candidateId).orderBy('timestamp', 'desc').limit(40).get(),
-        db.collection('finalApprovals').where('candidateId', '==', candidateId).orderBy('signedAt', 'desc').get()
+        db.collection('interviews').where('candidateId', '==', candidateId).get(),
+        db.collection('interviewEvents').where('candidateId', '==', candidateId).get(),
+        db.collection('finalApprovals').where('candidateId', '==', candidateId).get()
       ]);
 
-      const interviews = intSnap.docs.map((d) => d.data());
-      const events = evtSnap.docs.map((d) => d.data());
-      const approvals = appSnap.docs.map((d) => d.data());
+      const { tsToMillis } = global.VyronixUI;
+      const interviews = intSnap.docs.map((d) => d.data())
+        .sort((a, b) => tsToMillis(b.createdAt) - tsToMillis(a.createdAt));
+      const events = evtSnap.docs.map((d) => d.data())
+        .sort((a, b) => tsToMillis(b.timestamp) - tsToMillis(a.timestamp))
+        .slice(0, 40);
+      const approvals = appSnap.docs.map((d) => d.data())
+        .sort((a, b) => tsToMillis(b.signedAt) - tsToMillis(a.signedAt));
 
       body.innerHTML = `
         <div class="form-grid" style="margin-bottom:20px;padding:14px;border-radius:var(--radius-md);background:var(--bg-surface-alt);">
