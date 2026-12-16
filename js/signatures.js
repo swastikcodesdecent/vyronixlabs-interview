@@ -35,6 +35,11 @@
 
     function onStart(e) {
       e.preventDefault();
+      if (canvasEl.width === 0) configure();
+      ctx.strokeStyle = '#3987F5';
+      ctx.lineWidth = 2.6;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
       drawing = true;
       const p = getPos(e);
       ctx.beginPath();
