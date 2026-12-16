@@ -1,0 +1,205 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAuthorizedAdminEmail() {
+      return isAuthenticated()
+        && request.auth.token.email != null
+        && request.auth.token.email.lower() in [
+          'ceo@vyronixlabs.in',
+          'cofounder@vyronixlabs.in',
+          'ceo@vyronixlabs.com',
+          'cofounder@vyronixlabs.com'
+        ];
+    }
+
+    function isAdmin() {
+      return (
+        (isAuthenticated()
+          && request.auth.token.role == 'admin'
+          && (request.auth.token.adminRole == 'ceo' || request.auth.token.adminRole == 'cofounder'))
+        || isAuthorizedAdminEmail()
+      ) && exists(/databases/$(database)/documents/adminUsers/$(request.auth.uid));
+    }
+
+    function isAuthorizedCandidateFor(interviewId) {
+      return isAuthenticated() && (
+        (request.auth.token.role == 'candidate' && request.auth.token.interviewId == interviewId)
+        || get(/databases/$(database)/documents/interviewSessions/$(interviewId)).data.candidateAuthUid == request.auth.uid
+      );
+    }
+
+    // Server-only rate limiting & setup locks
+    match /rateLimits/{key} {
+      allow read, write: if false;
+    }
+
+    match /adminSetupLocks/{role} {
+      allow read, write: if false;
+    }
+
+    // Public boolean activation state for CEO & Co-Founder first-login check (no list, immutable once set)
+    match /adminActivationStatus/{role} {
+      allow get: if role in ['ceo', 'cofounder'];
+      allow list: if false;
+      allow create: if isAuthorizedAdminEmail()
+        && role in ['ceo', 'cofounder']
+        && !exists(/databases/$(database)/documents/adminActivationStatus/$(role));
+      allow update, delete: if false;
+    }
+
+    // Candidate token lookup (get by exact SHA-256 hash only; listing forbidden)
+    match /interviewTokens/{tokenHash} {
+      allow get: if isAuthenticated();
+      allow list: if false;
+      allow create, update: if isAdmin();
+      allow delete: if false;
+    }
+
+    // Pre-authorized administrator profiles (CEO & Co-Founder only)
+    match /adminUsers/{uid} {
+      allow read: if isAuthorizedAdminEmail() || isAdmin();
+      allow create: if isAuthorizedAdminEmail()
+        && request.auth.uid == uid
+        && request.resource.data.email.lower() == request.auth.token.email.lower()
+        && request.resource.data.role in ['ceo', 'cofounder'];
+      allow update: if isAdmin() && request.auth.uid == uid
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+          'role',
+          'uid',
+          'email',
+          'passwordInitialized'
+        ]);
+      allow delete: if false;
+    }
+
+    // Interviews & private link access subcollection (Admins only)
+    match /interviews/{interviewId} {
+      allow read, create, update: if isAdmin();
+      allow delete: if false;
+
+      match /private/{docId} {
+        allow read, create, update: if isAdmin();
+        allow delete: if false;
+      }
+    }
+
+    // Central candidate directory (Admins only)
+    match /candidates/{candidateId} {
+      allow read, create, update: if isAdmin();
+      allow delete: if false;
+    }
+
+    // Live interview sessions
+    match /interviewSessions/{interviewId} {
+      allow get: if isAdmin()
+        || (isAuthenticated() && (
+          (request.auth.token.role == 'candidate' && request.auth.token.interviewId == interviewId)
+          || resource.data.candidateAuthUid == request.auth.uid
+        ));
+      allow list: if isAdmin();
+      allow create: if isAdmin();
+      allow update: if isAdmin()
+        || (
+          isAuthenticated()
+          && resource.data.status != 'completed'
+          && resource.data.status != 'cancelled'
+          && request.resource.data.tokenHashProof == resource.data.tokenHash
+          && request.resource.data.candidateAuthUid == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'candidateAuthUid',
+            'tokenHashProof',
+            'status',
+            'updatedAt'
+          ])
+        )
+        || (
+          isAuthorizedCandidateFor(interviewId)
+          && resource.data.status != 'completed'
+          && resource.data.status != 'cancelled'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'status',
+            'joinTimestamp',
+            'startedAt',
+            'cameraStatus',
+            'screenShareStatus',
+            'connectionStatus',
+            'fullscreenActive',
+            'tabVisible',
+            'windowFocused',
+            'warningCount',
+            'warningThresholdReached',
+            'lastWarningByType',
+            'termsSigned',
+            'termsVersion',
+            'lastHeartbeatAt',
+            'updatedAt'
+          ])
+        );
+      allow delete: if false;
+    }
+
+    // Interview questions
+    match /interviewQuestions/{questionId} {
+      allow read: if isAdmin()
+        || (isAuthenticated() && isAuthorizedCandidateFor(resource.data.interviewId));
+      allow create: if isAdmin();
+      allow update: if isAdmin()
+        || (isAuthorizedCandidateFor(resource.data.interviewId)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['deliveryStatus', 'seenByCandidateAt']));
+      allow delete: if false;
+    }
+
+    // Immutable interview events / monitoring timeline (append-only)
+    match /interviewEvents/{eventId} {
+      allow read: if isAdmin();
+      allow create: if isAdmin() || isAuthorizedCandidateFor(request.resource.data.interviewId);
+      allow update, delete: if false;
+    }
+
+    // Terms & Conditions versions
+    match /termsAndConditions/{versionId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isAdmin();
+      allow delete: if false;
+    }
+
+    // Candidate electronic signatures for Terms & Conditions
+    match /candidateSignatures/{interviewId} {
+      allow read: if isAdmin() || isAuthorizedCandidateFor(interviewId);
+      allow create, update: if isAuthorizedCandidateFor(interviewId);
+      allow delete: if false;
+    }
+
+    // Candidate evaluations (Admin only)
+    match /evaluations/{interviewId} {
+      allow read, create, update: if isAdmin();
+      allow delete: if false;
+    }
+
+    // Immutable final approval audit trail (Admin read & append-only; updates/deletes forbidden)
+    match /finalApprovals/{approvalId} {
+      allow read, create: if isAdmin();
+      allow update, delete: if false;
+    }
+
+    // Real-time admin notifications
+    match /adminNotifications/{notificationId} {
+      allow read: if isAdmin();
+      allow create: if isAdmin() || (isAuthenticated() && isAuthorizedCandidateFor(request.resource.data.interviewId));
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['readBy']);
+      allow delete: if false;
+    }
+
+    // System settings
+    match /systemSettings/{settingId} {
+      allow read, create, update: if isAdmin();
+      allow delete: if false;
+    }
+  }
+}

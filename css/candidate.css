@@ -1,0 +1,264 @@
+/* ==========================================================================
+   VYRONIX INTERVIEWOS — Candidate Interview Portal Styles
+   Distraction-free, structured onboarding & live interview workspace
+   ========================================================================== */
+
+.candidate-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-page);
+}
+
+.candidate-header {
+  height: 66px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.candidate-main {
+  flex: 1;
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 28px 20px 48px;
+}
+
+.candidate-main.live-wide {
+  max-width: 1320px;
+}
+
+/* Progress Stepper */
+.stage-stepper {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.step-pill {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.step-pill .step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.step-pill.active {
+  border-color: var(--primary-blue);
+  background: var(--primary-blue-soft);
+  color: var(--primary-blue);
+}
+
+.step-pill.active .step-num {
+  background: var(--primary-blue);
+  border-color: var(--primary-blue);
+  color: #FFFFFF;
+}
+
+.step-pill.done {
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.step-pill.done .step-num {
+  background: var(--success);
+  border-color: var(--success);
+  color: #FFFFFF;
+}
+
+/* Terms Scroll Box */
+.terms-scroll-box {
+  height: 270px;
+  overflow-y: auto;
+  padding: 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface-alt);
+  white-space: pre-wrap;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--text-main);
+  margin-bottom: 14px;
+}
+
+/* Signature Pad */
+.signature-pad-wrap {
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-alt);
+  position: relative;
+  overflow: hidden;
+}
+
+.signature-pad-canvas {
+  width: 100%;
+  height: 150px;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+/* Device Checks */
+.check-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.check-item {
+  padding: 11px 13px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface-alt);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.preview-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.preview-box {
+  background: #0B1526;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
+.preview-box video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  background: #000;
+}
+
+.preview-caption {
+  padding: 9px 12px;
+  color: #E2E8F0;
+  font-size: 12.5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Stage 4: Live Interview Environment */
+.interview-env-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) 340px;
+  gap: 20px;
+  align-items: start;
+}
+
+.question-stage-card {
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+}
+
+.question-stage-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 32px 28px;
+}
+
+.active-question-text {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  line-height: 1.5;
+  color: var(--text-main);
+  white-space: pre-wrap;
+}
+
+.announcement-banner {
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(90deg, #102B50, #1769E0);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Warning Overlay */
+.warning-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 43, 80, 0.72);
+  backdrop-filter: blur(4px);
+  z-index: 9500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.warning-overlay-card {
+  width: 100%;
+  max-width: 500px;
+  background: var(--bg-surface);
+  border: 2px solid var(--warning);
+  border-radius: var(--radius-xl);
+  padding: 28px;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+}
+
+.warning-overlay-card.level-3 {
+  border-color: var(--danger);
+}
+
+@media (max-width: 900px) {
+  .stage-stepper {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .preview-pair,
+  .interview-env-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  .candidate-header {
+    padding: 0 14px;
+  }
+  .stage-stepper {
+    grid-template-columns: 1fr;
+  }
+}

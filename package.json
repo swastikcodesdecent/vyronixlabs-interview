@@ -1,0 +1,15 @@
+{
+  "name": "vyronix-interviewos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VYRONIX INTERVIEWOS - Real-Time Digital Interview & Candidate Evaluation Platform by Vyronix Labs",
+  "scripts": {
+    "dev": "node scripts/dev-server.js",
+    "setup-admins": "node scripts/setup-admins.js",
+    "emulators": "firebase emulators:start",
+    "deploy": "firebase deploy"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

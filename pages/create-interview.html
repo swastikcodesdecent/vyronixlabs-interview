@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Interview — VYRONIX INTERVIEWOS</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+    <aside id="app-sidebar" class="app-sidebar"></aside>
+
+    <div class="app-main">
+      <header id="app-topbar" class="app-topbar"></header>
+
+      <main class="app-content">
+        <div id="generated-link-card" class="card hidden" style="margin-bottom:22px;border-color:var(--primary-blue);">
+          <div class="card-header">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="badge badge-success">Session Ready</span>
+              <h2 class="card-title">Unique Candidate Interview Link Generated</h2>
+            </div>
+            <button type="button" id="create-another-btn" class="btn btn-secondary btn-sm">Create Another</button>
+          </div>
+          <div class="card-body">
+            <div style="display:flex;gap:24px;flex-wrap:wrap;margin-bottom:14px;">
+              <div><span class="text-xs text-muted">Interview ID</span><div class="font-mono" style="font-weight:700;" id="res-interview-id">—</div></div>
+              <div><span class="text-xs text-muted">Candidate ID</span><div class="font-mono" style="font-weight:700;" id="res-candidate-id">—</div></div>
+              <div><span class="text-xs text-muted">Link Expires</span><div style="font-weight:600;" id="res-expiry">—</div></div>
+            </div>
+            <div class="generated-link-box">
+              <strong style="font-size:13.5px;">Share this unique, single-candidate link (no account required):</strong>
+              <div class="generated-link-url">
+                <input type="text" id="generated-join-url" class="form-control" readonly>
+                <button type="button" id="copy-generated-link-btn" class="btn btn-primary">
+                  <i data-lucide="copy"></i>
+                  <span>Copy Link</span>
+                </button>
+              </div>
+            </div>
+            <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+              <a id="res-open-live" href="#" class="btn btn-navy btn-sm"><i data-lucide="monitor-play"></i> Open Live Control Panel</a>
+              <a href="/pages/dashboard.html#interviews" class="btn btn-secondary btn-sm">View All Interviews</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Candidate &amp; Schedule Details</h2>
+            <span class="text-xs text-muted">Tokens are cryptographically random &amp; SHA-256 hashed server-side</span>
+          </div>
+          <div class="card-body">
+            <form id="create-interview-form">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="ci-name">Candidate Full Name <span class="req">*</span></label>
+                  <input type="text" id="ci-name" class="form-control" placeholder="e.g., Aarav Sharma" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="ci-email">Candidate Email Address <span class="req">*</span></label>
+                  <input type="email" id="ci-email" class="form-control" placeholder="candidate@example.com" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="ci-phone">Candidate Phone Number <span class="req">*</span></label>
+                  <input type="tel" id="ci-phone" class="form-control" placeholder="+91 98765 43210" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="ci-position">Position Applied For <span class="req">*</span></label>
+                  <input type="text" id="ci-position" class="form-control" placeholder="e.g., Senior Full-Stack Engineer" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="ci-department">Department <span class="req">*</span></label>
+                  <input type="text" id="ci-department" class="form-control" placeholder="e.g., Core Engineering" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="ci-type">Interview Type <span class="req">*</span></label>
+                  <select id="ci-type" class="form-select" required>
+                    <option value="Technical">Technical</option>
+                    <option value="HR">HR</option>
+                    <option value="General">General</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="ci-date">Interview Date <span class="req">*</span></label>
+                  <input type="date" id="ci-date" class="form-control" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="ci-time">Interview Time <span class="req">*</span></label>
+                  <input type="time" id="ci-time" class="form-control" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="ci-duration">Interview Duration (Minutes) <span class="req">*</span></label>
+                  <input type="number" id="ci-duration" class="form-control" min="15" max="240" value="45" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="ci-expiry">Link Expiry Window (Hours) <span class="req">*</span></label>
+                  <input type="number" id="ci-expiry" class="form-control" min="1" max="720" value="48" required>
+                  <span class="form-hint">Link automatically invalidates after expiry, cancellation, or interview completion.</span>
+                </div>
+                <div class="form-group full-width">
+                  <label class="form-label" for="ci-instructions">Additional Instructions for Candidate</label>
+                  <textarea id="ci-instructions" class="form-textarea" placeholder="Please keep a valid government ID ready, join from a quiet desktop/laptop environment, and enable entire screen sharing when prompted."></textarea>
+                </div>
+              </div>
+
+              <div style="margin-top:22px;display:flex;justify-content:flex-end;gap:12px;">
+                <a href="/pages/dashboard.html" class="btn btn-secondary">Cancel</a>
+                <button type="submit" id="ci-submit-btn" class="btn btn-primary btn-lg">
+                  <i data-lucide="sparkles"></i>
+                  <span>Generate Interview &amp; Access Link</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-functions-compat.js"></script>
+  <script src="/js/firebase-config.js"></script>
+  <script src="/js/api-fallback.js"></script>
+  <script src="/js/ui-utils.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/notifications.js"></script>
+  <script src="/js/admin-shell.js"></script>
+  <script src="/js/interview-manager.js"></script>
+</body>
+</html>

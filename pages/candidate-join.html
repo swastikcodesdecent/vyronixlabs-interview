@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Candidate Interview Portal — Vyronix Labs</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/candidate.css">
+</head>
+<body>
+  <div class="candidate-shell">
+    <header class="candidate-header">
+      <div class="brand-lockup">
+        <img src="/assets/images/vyronix-logo.jpg" alt="Vyronix Labs" class="brand-lockup-img" style="width:36px;height:36px;">
+        <div class="brand-lockup-text">
+          <strong>VYRONIX LABS</strong>
+          <span>INTERVIEWOS</span>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="badge badge-navy">Candidate Interview Portal</span>
+      </div>
+    </header>
+
+    <main id="candidate-main-container" class="candidate-main">
+      <div id="mobile-device-notice" class="alert alert-warning hidden" style="margin-bottom:18px;">
+        <i data-lucide="laptop" style="width:18px;height:18px;color:var(--warning);flex-shrink:0;"></i>
+        <div>
+          <strong>Desktop or Laptop Recommended:</strong> Screen sharing and browser fullscreen monitoring are best supported on desktop browsers (Chrome, Edge, or Firefox). Mobile browsers may restrict screen-sharing capabilities.
+        </div>
+      </div>
+
+      <div id="candidate-stepper" class="stage-stepper hidden">
+        <div class="step-pill active" data-step="1"><span class="step-num">1</span><span>Verification</span></div>
+        <div class="step-pill" data-step="2"><span class="step-num">2</span><span>Terms &amp; Sign</span></div>
+        <div class="step-pill" data-step="3"><span class="step-num">3</span><span>Device Check</span></div>
+        <div class="step-pill" data-step="4"><span class="step-num">4</span><span>Live Interview</span></div>
+      </div>
+
+      <!-- LOADING STATE -->
+      <div id="stage-loading" class="card" style="padding:36px;text-align:center;">
+        <div class="skeleton" style="height:24px;width:240px;margin:0 auto 14px;"></div>
+        <div class="skeleton" style="height:16px;width:360px;max-width:100%;margin:0 auto;"></div>
+        <p class="text-sm text-muted" style="margin-top:16px;">Verifying your secure interview invitation...</p>
+      </div>
+
+      <!-- ERROR STATE -->
+      <div id="stage-error" class="card hidden" style="padding:36px;text-align:center;">
+        <div class="empty-state-icon" style="margin:0 auto 12px;background:var(--danger-bg);color:var(--danger);">
+          <i data-lucide="shield-off"></i>
+        </div>
+        <h2 id="fatal-error-title" style="margin-bottom:8px;">Link Unavailable</h2>
+        <p id="fatal-error-message" class="text-muted" style="max-width:520px;margin:0 auto 20px;"></p>
+        <a href="/index.html" class="btn btn-secondary">Return to Portal Home</a>
+      </div>
+
+      <!-- STAGE 1: CANDIDATE VERIFICATION -->
+      <section id="stage-1" class="card hidden">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Welcome to Your Vyronix Labs Interview</h2>
+            <p class="text-sm text-muted" style="margin:3px 0 0;">Please verify your candidate and session details below before proceeding.</p>
+          </div>
+          <span class="badge badge-success">Verified Link</span>
+        </div>
+        <div class="card-body">
+          <div class="form-grid" style="margin-bottom:20px;">
+            <div>
+              <span class="text-xs text-muted">Candidate Name</span>
+              <div style="font-size:16px;font-weight:700;" id="s1-candidate-name">—</div>
+            </div>
+            <div>
+              <span class="text-xs text-muted">Position Applied For</span>
+              <div style="font-size:16px;font-weight:700;" id="s1-position">—</div>
+            </div>
+            <div>
+              <span class="text-xs text-muted">Department &amp; Format</span>
+              <div><span id="s1-department">—</span> &bull; <span id="s1-type">—</span></div>
+            </div>
+            <div>
+              <span class="text-xs text-muted">Scheduled Date &amp; Time</span>
+              <div style="font-weight:600;" id="s1-datetime">—</div>
+            </div>
+            <div class="form-group full-width">
+              <span class="text-xs text-muted">Interview Instructions</span>
+              <div style="padding:14px;border-radius:var(--radius-md);background:var(--bg-surface-alt);border:1px solid var(--border-color);white-space:pre-wrap;" id="s1-instructions">—</div>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:flex-end;">
+            <button type="button" id="s1-proceed-btn" class="btn btn-primary btn-lg">
+              <span>Proceed to Terms &amp; Conditions</span>
+              <i data-lucide="arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 2: TERMS & ELECTRONIC SIGNATURE -->
+      <section id="stage-2" class="card hidden">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" id="terms-title-display">Terms &amp; Conditions</h2>
+            <p class="text-sm text-muted" style="margin:3px 0 0;">Read through the full agreement, confirm your full legal name, and sign electronically.</p>
+          </div>
+          <span class="badge badge-primary" id="terms-version-badge">v1.0</span>
+        </div>
+        <div class="card-body">
+          <div id="terms-already-signed-banner" class="alert alert-success hidden" style="margin-bottom:14px;justify-content:space-between;align-items:center;">
+            <div><strong>Previously Signed:</strong> Your signed agreement is on record. You may download the PDF or continue.</div>
+            <button type="button" id="skip-to-devices-btn" class="btn btn-success btn-sm">Continue to Device Check</button>
+          </div>
+
+          <div id="terms-scroll-box" class="terms-scroll-box"></div>
+          <div id="terms-scroll-status" class="text-xs" style="margin-bottom:14px;color:var(--warning);font-weight:600;">
+            Please scroll to the bottom of the Terms &amp; Conditions to enable agreement.
+          </div>
+
+          <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;margin-bottom:18px;">
+            <input type="checkbox" id="terms-agree-checkbox" disabled style="margin-top:3px;width:16px;height:16px;">
+            <span class="text-sm">I have read and agree to the Vyronix Labs Interview Terms &amp; Conditions, including explicit camera, microphone, and screen-sharing consent.</span>
+          </label>
+
+          <div class="form-grid" style="margin-bottom:16px;">
+            <div class="form-group full-width">
+              <label class="form-label" for="terms-legal-name">Full Legal Name <span class="req">*</span></label>
+              <input type="text" id="terms-legal-name" class="form-control" placeholder="Enter your full legal name">
+            </div>
+            <div class="form-group full-width">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <label class="form-label">Electronic Signature Pad <span class="req">*</span></label>
+                <button type="button" id="clear-signature-btn" class="btn btn-ghost btn-sm">Clear Signature</button>
+              </div>
+              <div class="signature-pad-wrap">
+                <canvas id="signature-pad" class="signature-pad-canvas"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+            <button type="button" id="download-agreement-pdf-btn" class="btn btn-secondary hidden">
+              <i data-lucide="download"></i>
+              <span>Download Signed Agreement (PDF)</span>
+            </button>
+            <button type="button" id="submit-terms-btn" class="btn btn-primary btn-lg" style="margin-left:auto;">
+              <i data-lucide="file-check"></i>
+              <span>Accept, Sign &amp; Continue</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 3: DEVICE & SCREEN-SHARING CHECK -->
+      <section id="stage-3" class="card hidden">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">System, Camera &amp; Screen-Sharing Verification</h2>
+            <p class="text-sm text-muted" style="margin:3px 0 0;">All mandatory checks must pass before entering the live interview environment.</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="alert alert-info" style="margin-bottom:16px;">
+            <i data-lucide="info" style="width:18px;height:18px;color:var(--primary-blue);flex-shrink:0;"></i>
+            <div>
+              <strong>Transparency Notice:</strong> Your camera, microphone, and selected screen will only be transmitted to authorized Vyronix Labs interviewers after you grant explicit browser permission and start the interview.
+            </div>
+          </div>
+
+          <div class="check-grid">
+            <div class="check-item"><span class="text-sm">Camera Availability</span><span id="chk-cam-avail" class="badge badge-warning">Checking</span></div>
+            <div class="check-item"><span class="text-sm">Microphone Availability</span><span id="chk-mic-avail" class="badge badge-warning">Checking</span></div>
+            <div class="check-item"><span class="text-sm">Camera Permission</span><span id="chk-cam-perm" class="badge badge-warning">Required</span></div>
+            <div class="check-item"><span class="text-sm">Microphone Permission</span><span id="chk-mic-perm" class="badge badge-warning">Required</span></div>
+            <div class="check-item"><span class="text-sm">Screen Sharing</span><span id="chk-screen-cap" class="badge badge-warning">Action Needed</span></div>
+            <div class="check-item"><span class="text-sm">Internet Connectivity</span><span id="chk-internet" class="badge badge-success">Online</span></div>
+            <div class="check-item"><span class="text-sm">Browser Compatibility</span><span id="chk-browser" class="badge badge-success">Compatible</span></div>
+          </div>
+
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+            <button type="button" id="grant-camera-mic-btn" class="btn btn-primary">
+              <i data-lucide="video"></i><span>Grant Camera &amp; Microphone</span>
+            </button>
+            <button type="button" id="grant-screen-btn" class="btn btn-navy">
+              <i data-lucide="monitor"></i><span>Initiate Screen Sharing</span>
+            </button>
+          </div>
+
+          <div class="preview-pair">
+            <div class="preview-box">
+              <video id="stage3-cam-preview" autoplay muted playsinline></video>
+              <div class="preview-caption">
+                <span>Camera Preview</span>
+                <span id="stage3-cam-label" class="text-xs">Not started</span>
+              </div>
+            </div>
+            <div class="preview-box">
+              <video id="stage3-screen-preview" autoplay muted playsinline></video>
+              <div class="preview-caption">
+                <span>Screen Share Preview</span>
+                <span id="stage3-screen-label" class="text-xs">Not started</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:22px;display:flex;justify-content:flex-end;">
+            <button type="button" id="start-interview-btn" class="btn btn-success btn-lg" disabled>
+              <i data-lucide="play"></i>
+              <span>Start Interview</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 4: LIVE INTERVIEW ENVIRONMENT -->
+      <section id="stage-4" class="hidden">
+        <div id="fullscreen-alert-bar" class="alert alert-warning hidden" style="margin-bottom:14px;justify-content:space-between;align-items:center;">
+          <div><strong>Fullscreen Mode Recommended:</strong> Fullscreen was exited or declined. Please remain in fullscreen during your interview.</div>
+          <button type="button" id="reenter-fullscreen-btn" class="btn btn-warning btn-sm">Re-enter Fullscreen</button>
+        </div>
+
+        <div id="live-media-recovery-banner" class="alert alert-danger hidden" style="margin-bottom:14px;justify-content:space-between;align-items:center;flex-wrap:wrap;">
+          <div><strong>Mandatory Media Interrupted:</strong> Your camera or screen sharing stopped. Please restore immediately.</div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" id="live-restore-camera-btn" class="btn btn-secondary btn-sm">Restore Camera</button>
+            <button type="button" id="live-restore-screen-btn" class="btn btn-danger btn-sm">Resume Screen Share</button>
+          </div>
+        </div>
+
+        <div id="live-announcement-banner" class="announcement-banner hidden">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <i data-lucide="megaphone" style="width:18px;height:18px;flex-shrink:0;"></i>
+            <div>
+              <strong id="announcement-sender">Interviewer:</strong>
+              <span id="announcement-text"></span>
+            </div>
+          </div>
+          <button type="button" id="dismiss-announcement-btn" class="btn btn-ghost btn-sm" style="color:#fff;">Dismiss</button>
+        </div>
+
+        <div class="card" style="padding:14px 18px;margin-bottom:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+          <div>
+            <strong id="live-cand-header-info" style="font-size:15px;">Live Interview Session</strong>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+            <span id="live-interviewer-presence" class="badge badge-primary">Waiting for Interviewer</span>
+            <span id="live-cand-screen-badge" class="badge badge-success">Screen Sharing Active</span>
+            <span id="live-cand-fs-badge" class="badge badge-success">Fullscreen</span>
+            <span id="live-cand-warning-badge" class="badge badge-neutral">Warnings: 0/3</span>
+            <span class="badge badge-navy font-mono" id="live-cand-timer">00:00</span>
+          </div>
+        </div>
+
+        <div class="interview-env-grid">
+          <div class="card question-stage-card">
+            <div class="card-header">
+              <h2 class="card-title">Current Interview Prompt</h2>
+              <span id="live-question-meta" class="text-xs text-muted">Awaiting Interviewer Prompt</span>
+            </div>
+            <div class="question-stage-body">
+              <div id="live-question-display" class="active-question-text text-muted">
+                Please remain attentive. Your interviewer will send the next question or instruction shortly.
+              </div>
+            </div>
+          </div>
+
+          <div style="display:grid;gap:16px;">
+            <div class="preview-box">
+              <video id="stage4-cam-preview" autoplay muted playsinline></video>
+              <div class="preview-caption">
+                <span>Your Camera Preview</span>
+                <span class="badge badge-success">Live</span>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-body">
+                <h4 style="font-size:14px;margin-bottom:6px;">Session Guidelines</h4>
+                <ul class="text-xs text-muted" style="margin:0;padding-left:16px;display:grid;gap:6px;">
+                  <li>Keep your camera and screen sharing active throughout the session.</li>
+                  <li>Avoid switching tabs or leaving fullscreen mode.</li>
+                  <li>Questions and announcements from your interviewer appear automatically without refreshing.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE CONCLUDED -->
+      <section id="stage-concluded" class="card hidden" style="padding:44px 28px;text-align:center;">
+        <div class="empty-state-icon" style="margin:0 auto 16px;background:var(--success-bg);color:var(--success);width:60px;height:60px;">
+          <i data-lucide="check-circle-2" style="width:30px;height:30px;"></i>
+        </div>
+        <h2 style="font-size:24px;margin-bottom:14px;">Interview Session Concluded</h2>
+        <p id="concluded-final-message" style="max-width:560px;margin:0 auto;white-space:pre-wrap;font-size:15px;line-height:1.7;color:var(--text-main);"></p>
+      </section>
+    </main>
+  </div>
+
+  <!-- WARNING OVERLAY -->
+  <div id="warning-overlay" class="warning-overlay hidden">
+    <div class="warning-overlay-card">
+      <div class="empty-state-icon" style="margin:0 auto 12px;background:var(--warning-bg);color:var(--warning);">
+        <i data-lucide="alert-triangle"></i>
+      </div>
+      <h3 id="warning-overlay-title" style="font-size:19px;margin-bottom:10px;">Integrity Warning</h3>
+      <p id="warning-overlay-text" style="color:var(--text-secondary);margin:0 0 20px;line-height:1.6;"></p>
+      <button type="button" id="dismiss-warning-overlay-btn" class="btn btn-primary">Return to Interview Screen</button>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-functions-compat.js"></script>
+  <script src="/js/firebase-config.js"></script>
+  <script src="/js/api-fallback.js"></script>
+  <script src="/js/ui-utils.js"></script>
+  <script src="/js/media.js"></script>
+  <script src="/js/monitoring.js"></script>
+  <script src="/js/candidate-portal.js"></script>
+</body>
+</html>

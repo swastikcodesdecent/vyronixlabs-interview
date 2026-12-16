@@ -1,0 +1,30 @@
+      {
+        "rules": {
+          ".read": false,
+          ".write": false,
+          "presence": {
+            "$interviewId": {
+              "candidate": {
+                ".read": "auth != null",
+                ".write": "auth != null"
+              },
+              "admins": {
+                ".read": "auth != null",
+                "$uid": {
+                  ".write": "auth != null && auth.uid == $uid && (auth.token.role == 'admin' || auth.token.email == 'ceo@vyronixlabs.in' || auth.token.email == 'cofounder@vyronixlabs.in' || auth.token.email == 'ceo@vyronixlabs.com' || auth.token.email == 'cofounder@vyronixlabs.com')"
+                }
+              }
+            }
+          },
+          "webrtc": {
+            "$interviewId": {
+              "$feedType": {
+                "$adminUid": {
+                  ".read": "auth != null",
+                  ".write": "auth != null"
+                }
+              }
+            }
+          }
+        }
+      }

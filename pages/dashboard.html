@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — VYRONIX INTERVIEWOS</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+    <aside id="app-sidebar" class="app-sidebar"></aside>
+
+    <div class="app-main">
+      <header id="app-topbar" class="app-topbar"></header>
+
+      <main class="app-content">
+        <!-- SECTION: OVERVIEW -->
+        <section id="section-overview" class="dash-section">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-header"><span>Total Candidates</span><div class="kpi-icon"><i data-lucide="users"></i></div></div>
+              <div class="kpi-value" id="kpi-total-candidates">—</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-header"><span>Scheduled</span><div class="kpi-icon"><i data-lucide="calendar"></i></div></div>
+              <div class="kpi-value" id="kpi-scheduled">—</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-header"><span>In Progress</span><div class="kpi-icon" style="background:var(--warning-bg);color:var(--warning);"><i data-lucide="radio"></i></div></div>
+              <div class="kpi-value" id="kpi-in-progress">—</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-header"><span>Completed</span><div class="kpi-icon" style="background:var(--success-bg);color:var(--success);"><i data-lucide="check-circle-2"></i></div></div>
+              <div class="kpi-value" id="kpi-completed">—</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-header"><span>Selected</span><div class="kpi-icon" style="background:var(--success-bg);color:var(--success);"><i data-lucide="award"></i></div></div>
+              <div class="kpi-value" id="kpi-selected">—</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-header"><span>On Hold</span><div class="kpi-icon" style="background:var(--warning-bg);color:var(--warning);"><i data-lucide="pause-circle"></i></div></div>
+              <div class="kpi-value" id="kpi-on-hold">—</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-header"><span>Rejected</span><div class="kpi-icon" style="background:var(--danger-bg);color:var(--danger);"><i data-lucide="x-octagon"></i></div></div>
+              <div class="kpi-value" id="kpi-rejected">—</div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Live &amp; Waiting Interviews</h2>
+                <a href="#live" class="btn btn-secondary btn-sm">View All Live</a>
+              </div>
+              <div class="card-body" id="overview-live-sessions">
+                <div class="skeleton" style="height:64px;"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Pending Final Decisions</h2>
+                <a href="/pages/evaluation.html" class="btn btn-secondary btn-sm">Evaluations</a>
+              </div>
+              <div class="card-body" id="overview-pending-decisions">
+                <div class="skeleton" style="height:64px;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Recent Recruitment Activity</h2>
+              <a href="#logs" class="btn btn-ghost btn-sm">Full Audit Log</a>
+            </div>
+            <div class="card-body" id="overview-recent-activity">
+              <div class="skeleton" style="height:90px;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION: ALL INTERVIEWS -->
+        <section id="section-interviews" class="dash-section hidden">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <input type="search" id="int-filter-search" class="form-control" style="width:240px;" placeholder="Filter by candidate, ID, role...">
+              <select id="int-filter-status" class="form-select" style="width:160px;">
+                <option value="all">All Statuses</option>
+                <option value="scheduled">Scheduled</option>
+                <option value="in_progress">In Progress</option>
+                <option value="completed">Completed</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+              <select id="int-filter-type" class="form-select" style="width:150px;">
+                <option value="all">All Types</option>
+                <option value="Technical">Technical</option>
+                <option value="HR">HR</option>
+                <option value="General">General</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="toolbar-group">
+              <button type="button" id="view-table-btn" class="btn btn-secondary btn-sm"><i data-lucide="list"></i> Table</button>
+              <button type="button" id="view-calendar-btn" class="btn btn-secondary btn-sm"><i data-lucide="calendar"></i> Calendar</button>
+              <a href="/pages/create-interview.html" class="btn btn-primary btn-sm"><i data-lucide="plus"></i> Create Interview</a>
+            </div>
+          </div>
+
+          <div id="interviews-table-view" class="card">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Interview ID</th>
+                    <th>Candidate</th>
+                    <th>Position &amp; Dept</th>
+                    <th>Schedule</th>
+                    <th>Status</th>
+                    <th>Created By</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="interviews-tbody">
+                  <tr><td colspan="7"><div class="skeleton" style="height:40px;"></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="interviews-calendar-view" class="card hidden">
+            <div class="card-header">
+              <button type="button" id="cal-prev-btn" class="btn btn-secondary btn-sm"><i data-lucide="chevron-left"></i> Prev</button>
+              <h3 id="calendar-month-label" class="card-title">Month</h3>
+              <button type="button" id="cal-next-btn" class="btn btn-secondary btn-sm">Next <i data-lucide="chevron-right"></i></button>
+            </div>
+            <div class="card-body">
+              <div id="calendar-days-grid" class="calendar-grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION: LIVE INTERVIEWS -->
+        <section id="section-live" class="dash-section hidden">
+          <div id="live-interviews-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:18px;"></div>
+        </section>
+
+        <!-- SECTION: ACTIVITY LOGS -->
+        <section id="section-logs" class="dash-section hidden">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <select id="logs-filter-category" class="form-select" style="width:200px;">
+                <option value="all">All Event Categories</option>
+                <option value="integrity">Integrity &amp; Warnings</option>
+                <option value="media">Camera, Screen &amp; Network</option>
+                <option value="question">Questions</option>
+                <option value="session">Session Lifecycle</option>
+                <option value="admin">Admin Actions</option>
+                <option value="evaluation">Evaluation &amp; Approvals</option>
+              </select>
+            </div>
+          </div>
+          <div class="card">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Timestamp</th>
+                    <th>Interview ID</th>
+                    <th>Event Type</th>
+                    <th>Source</th>
+                    <th>Details</th>
+                  </tr>
+                </thead>
+                <tbody id="activity-logs-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION: SETTINGS -->
+        <section id="section-settings" class="dash-section hidden">
+          <div class="dashboard-grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Terms &amp; Conditions Management</h2>
+              </div>
+              <div class="card-body">
+                <form id="terms-form">
+                  <div class="form-grid" style="margin-bottom:14px;">
+                    <div class="form-group">
+                      <label class="form-label" for="terms-version-input">Version Tag <span class="req">*</span></label>
+                      <input type="text" id="terms-version-input" class="form-control" placeholder="e.g., v1.1" required>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="terms-title-input">Document Title <span class="req">*</span></label>
+                      <input type="text" id="terms-title-input" class="form-control" required>
+                    </div>
+                    <div class="form-group full-width">
+                      <label class="form-label" for="terms-content-input">Terms &amp; Conditions Content <span class="req">*</span></label>
+                      <textarea id="terms-content-input" class="form-textarea" style="min-height:240px;" required></textarea>
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-primary"><i data-lucide="save"></i> Publish Active Terms</button>
+                </form>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:20px;">
+              <div class="card">
+                <div class="card-header"><h2 class="card-title">Administrator Profile</h2></div>
+                <div class="card-body">
+                  <form id="admin-profile-form">
+                    <div class="form-group" style="margin-bottom:12px;">
+                      <label class="form-label" for="admin-profile-name">Display Name</label>
+                      <input type="text" id="admin-profile-name" class="form-control" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom:12px;">
+                      <label class="form-label" for="admin-profile-sig">Default Signature Name</label>
+                      <input type="text" id="admin-profile-sig" class="form-control" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom:14px;">
+                      <label class="form-label" for="admin-profile-role">Executive Title</label>
+                      <input type="text" id="admin-profile-role" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-navy"><i data-lucide="user-check"></i> Update Profile</button>
+                  </form>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header"><h2 class="card-title">Change Administrator Password</h2></div>
+                <div class="card-body">
+                  <form id="admin-change-password-form">
+                    <div class="form-group" style="margin-bottom:12px;">
+                      <label class="form-label" for="pwd-current">Current Password <span class="req">*</span></label>
+                      <input type="password" id="pwd-current" class="form-control" required autocomplete="current-password">
+                    </div>
+                    <div class="form-group" style="margin-bottom:12px;">
+                      <label class="form-label" for="pwd-new">New Password (min 8 chars) <span class="req">*</span></label>
+                      <input type="password" id="pwd-new" class="form-control" minlength="8" required autocomplete="new-password">
+                    </div>
+                    <div class="form-group" style="margin-bottom:14px;">
+                      <label class="form-label" for="pwd-confirm">Confirm New Password <span class="req">*</span></label>
+                      <input type="password" id="pwd-confirm" class="form-control" minlength="8" required autocomplete="new-password">
+                    </div>
+                    <button type="submit" id="pwd-submit-btn" class="btn btn-primary"><i data-lucide="key-round"></i> Update Password</button>
+                  </form>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header"><h2 class="card-title">Interview &amp; Messaging Defaults</h2></div>
+                <div class="card-body">
+                  <form id="system-settings-form">
+                    <div class="form-grid" style="margin-bottom:12px;">
+                      <div class="form-group">
+                        <label class="form-label" for="setting-expiry-hours">Default Link Expiry (hrs)</label>
+                        <input type="number" id="setting-expiry-hours" class="form-control" min="1" max="720" value="48">
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label" for="setting-duration-mins">Default Duration (mins)</label>
+                        <input type="number" id="setting-duration-mins" class="form-control" min="15" max="240" value="45">
+                      </div>
+                      <div class="form-group full-width">
+                        <label class="form-label" for="setting-final-message">Default Final Candidate Message</label>
+                        <textarea id="setting-final-message" class="form-textarea" style="min-height:110px;"></textarea>
+                      </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary"><i data-lucide="sliders"></i> Save System Defaults</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-functions-compat.js"></script>
+  <script src="/js/firebase-config.js"></script>
+  <script src="/js/api-fallback.js"></script>
+  <script src="/js/ui-utils.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/notifications.js"></script>
+  <script src="/js/admin-shell.js"></script>
+  <script src="/js/admin-dashboard.js"></script>
+</body>
+</html>

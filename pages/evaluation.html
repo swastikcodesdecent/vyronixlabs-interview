@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evaluation Records — VYRONIX INTERVIEWOS</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/candidate.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+    <aside id="app-sidebar" class="app-sidebar"></aside>
+
+    <div class="app-main">
+      <header id="app-topbar" class="app-topbar"></header>
+
+      <main class="app-content">
+        <!-- LIST VIEW -->
+        <section id="eval-list-view">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <select id="eval-list-filter" class="form-select" style="width:230px;">
+                <option value="all">All Interviews</option>
+                <option value="pending">Completed — Pending Approval</option>
+                <option value="partial">Partial (1 of 2 Signed)</option>
+                <option value="approved">Finalized / Approved</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Interview ID</th>
+                    <th>Candidate</th>
+                    <th>Session Status</th>
+                    <th>Decision</th>
+                    <th>Approval Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="eval-records-tbody">
+                  <tr><td colspan="6"><div class="skeleton" style="height:40px;"></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- DETAIL & SIGNATURE VIEW -->
+        <section id="eval-detail-view" class="hidden">
+          <div class="toolbar">
+            <button type="button" id="back-to-eval-list-btn" class="btn btn-secondary btn-sm">
+              <i data-lucide="arrow-left"></i><span>Back to Evaluation Records</span>
+            </button>
+            <button type="button" id="download-eval-pdf-btn" class="btn btn-navy btn-sm">
+              <i data-lucide="file-down"></i><span>Download PDF Report</span>
+            </button>
+          </div>
+
+          <div class="card" style="margin-bottom:20px;">
+            <div class="card-body" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+              <div>
+                <h2 id="ed-title" style="font-size:20px;">Candidate Evaluation</h2>
+                <div id="ed-subtitle" class="text-sm text-muted" style="margin-top:3px;">—</div>
+              </div>
+              <div id="ed-approval-badge-slot"></div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid-2">
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">Structured Assessment &amp; Electronic Decision</h3></div>
+              <div class="card-body">
+                <form id="evaluation-form">
+                  <div class="form-grid" style="margin-bottom:16px;">
+                    <div class="form-group">
+                      <label class="form-label" for="rate-technical">Technical Knowledge (1–10)</label>
+                      <input type="number" id="rate-technical" class="form-control" min="1" max="10" step="0.5" value="7" required>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="rate-communication">Communication Skills (1–10)</label>
+                      <input type="number" id="rate-communication" class="form-control" min="1" max="10" step="0.5" value="7" required>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="rate-problem">Problem-Solving Ability (1–10)</label>
+                      <input type="number" id="rate-problem" class="form-control" min="1" max="10" step="0.5" value="7" required>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="rate-confidence">Confidence (1–10)</label>
+                      <input type="number" id="rate-confidence" class="form-control" min="1" max="10" step="0.5" value="7" required>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="rate-role">Role-Specific Skills (1–10)</label>
+                      <input type="number" id="rate-role" class="form-control" min="1" max="10" step="0.5" value="7" required>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="rate-overall">Overall Performance (1–10)</label>
+                      <input type="number" id="rate-overall" class="form-control" min="1" max="10" step="0.5" value="7" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                      <label class="form-label" for="eval-notes">Interviewer Notes</label>
+                      <textarea id="eval-notes" class="form-textarea" placeholder="Key observations, technical strengths, areas of concern..."></textarea>
+                    </div>
+                    <div class="form-group full-width">
+                      <label class="form-label" for="eval-remarks">Final Remarks</label>
+                      <textarea id="eval-remarks" class="form-textarea" style="min-height:76px;" placeholder="Concise recommendation summary..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label" for="eval-decision">Final Recruitment Decision <span class="req">*</span></label>
+                      <select id="eval-decision" class="form-select" required>
+                        <option value="Selected">Selected</option>
+                        <option value="On Hold">On Hold</option>
+                        <option value="Rejected">Rejected</option>
+                        <option value="Further Interview Required">Further Interview Required</option>
+                      </select>
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label" for="eval-approval-mode">Approval Workflow <span class="req">*</span></label>
+                      <select id="eval-approval-mode" class="form-select" required>
+                        <option value="single">Option A: Single Administrator Approval</option>
+                        <option value="dual">Option B: Dual Approval (CEO + Co-Founder)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div style="border-top:1px solid var(--border-color);padding-top:16px;margin-bottom:16px;">
+                    <h4 style="font-size:15px;margin-bottom:10px;">Electronic Administrator Signature</h4>
+                    <div class="form-group" style="margin-bottom:12px;">
+                      <label class="form-label" for="eval-sig-name">Administrator Legal Name <span class="req">*</span></label>
+                      <input type="text" id="eval-sig-name" class="form-control" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom:12px;">
+                      <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <label class="form-label">Draw Electronic Signature <span class="req">*</span></label>
+                        <button type="button" id="eval-clear-sig-btn" class="btn btn-ghost btn-sm">Clear</button>
+                      </div>
+                      <div class="signature-pad-wrap">
+                        <canvas id="eval-signature-canvas" class="signature-pad-canvas"></canvas>
+                      </div>
+                    </div>
+                    <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;">
+                      <input type="checkbox" id="eval-consent-check" style="margin-top:3px;width:16px;height:16px;">
+                      <span class="text-sm">I explicitly approve this recruitment decision and acknowledge that this signature creates an immutable versioned record.</span>
+                    </label>
+                  </div>
+
+                  <button type="submit" id="submit-eval-btn" class="btn btn-primary btn-lg" style="width:100%;">
+                    <i data-lucide="file-signature"></i><span>Sign &amp; Submit Evaluation</span>
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:20px;">
+              <div class="card">
+                <div class="card-header"><h3 class="card-title">Current Cycle Signatures</h3></div>
+                <div class="card-body" id="current-signatures-summary" style="display:grid;gap:10px;"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-header"><h3 class="card-title">Immutable Approval Audit Trail</h3></div>
+                <div class="card-body" id="approval-audit-history"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-functions-compat.js"></script>
+  <script src="/js/firebase-config.js"></script>
+  <script src="/js/api-fallback.js"></script>
+  <script src="/js/ui-utils.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/notifications.js"></script>
+  <script src="/js/admin-shell.js"></script>
+  <script src="/js/signatures.js"></script>
+  <script src="/js/evaluation.js"></script>
+</body>
+</html>

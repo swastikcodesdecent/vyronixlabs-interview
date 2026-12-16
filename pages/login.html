@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administrator Sign In — VYRONIX INTERVIEWOS</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body>
+  <main class="auth-page">
+    <section class="auth-brand-panel">
+      <div class="auth-brand-mark">
+        <div class="logo-box" style="overflow:hidden;padding:0;">
+          <img src="/assets/images/vyronix-logo.jpg" alt="Vyronix Labs" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div>
+          <strong style="font-family:var(--font-heading);font-size:17px;letter-spacing:0.03em;display:block;">VYRONIX LABS</strong>
+          <span style="font-size:11px;letter-spacing:0.14em;color:#93C5FD;">INTERVIEWOS ADMIN</span>
+        </div>
+      </div>
+
+      <div class="auth-brand-hero">
+        <h1>Executive Interview Command Center</h1>
+        <p>
+          Restricted to pre-authorized Vyronix Labs leadership. Access live candidate monitoring,
+          real-time interview controls, and electronically signed evaluation approvals.
+        </p>
+        <div class="auth-feature-list">
+          <div class="auth-feature-item">
+            <i data-lucide="user-check"></i>
+            <div>
+              <strong>Two Pre-Authorized Roles Only</strong>
+              <span>CEO – Vyronix Labs &amp; Co-Founder – Vyronix Labs with full operational parity.</span>
+            </div>
+          </div>
+          <div class="auth-feature-item">
+            <i data-lucide="key-round"></i>
+            <div>
+              <strong>First-Login Password Setup</strong>
+              <span>No preset password: the password you set on your first login becomes permanent and can be changed anytime in Settings.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-xs" style="color:rgba(255,255,255,0.65);">
+        &copy; Vyronix Labs &bull; Authorized Leadership Personnel Only
+      </div>
+    </section>
+
+    <section class="auth-form-panel">
+      <div class="auth-card">
+        <div class="auth-card-header">
+          <div class="brand-lockup" style="margin-bottom:16px;">
+            <img src="/assets/images/vyronix-logo.jpg" alt="Vyronix Labs" class="brand-lockup-img">
+            <div class="brand-lockup-text">
+              <strong>VYRONIX LABS</strong>
+              <span>INTERVIEWOS</span>
+            </div>
+          </div>
+          <h2>Administrator Sign In</h2>
+          <p>Sign in with your authorized Vyronix Labs leadership email.</p>
+        </div>
+
+        <div class="role-pill-row">
+          <span class="badge badge-navy"><i data-lucide="shield" style="width:12px;height:12px;"></i> CEO – Vyronix Labs</span>
+          <span class="badge badge-primary"><i data-lucide="shield" style="width:12px;height:12px;"></i> Co-Founder – Vyronix Labs</span>
+        </div>
+
+        <div id="first-login-banner" class="alert alert-info hidden" style="margin-bottom:16px;">
+          <i data-lucide="key-round" style="width:18px;height:18px;color:var(--secondary-blue);flex-shrink:0;"></i>
+          <div class="text-xs">
+            <strong>First-Time Login Activation:</strong> No password has been set for this leadership account yet. Enter and confirm your chosen password (min. 8 characters) to lock it as your permanent password. You can change it later in Settings.
+          </div>
+        </div>
+
+        <div id="login-alert" class="alert alert-danger hidden" style="margin-bottom:16px;">
+          <i data-lucide="alert-circle" style="width:18px;height:18px;color:var(--danger);flex-shrink:0;"></i>
+          <div id="login-alert-text"></div>
+        </div>
+
+        <form id="admin-login-form" novalidate>
+          <div class="form-group" style="margin-bottom:16px;">
+            <label class="form-label" for="login-email">Administrator Email <span class="req">*</span></label>
+            <input type="email" id="login-email" class="form-control" placeholder="ceo@vyronixlabs.in or cofounder@vyronixlabs.in" required autocomplete="username">
+          </div>
+
+          <div class="form-group" style="margin-bottom:16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <label class="form-label" for="login-password" id="login-password-label">Password <span class="req">*</span></label>
+              <button type="button" id="forgot-password-btn" class="btn btn-ghost btn-sm" style="padding:2px 6px;font-size:12px;">Reset password</button>
+            </div>
+            <div class="password-wrap">
+              <input type="password" id="login-password" class="form-control" placeholder="Enter your password" required autocomplete="current-password">
+              <button type="button" id="toggle-password-btn" class="password-toggle" aria-label="Show password">
+                <i data-lucide="eye" style="width:17px;height:17px;"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="login-confirm-group" class="form-group hidden" style="margin-bottom:18px;">
+            <label class="form-label" for="login-confirm-password">Confirm Permanent Password <span class="req">*</span></label>
+            <input type="password" id="login-confirm-password" class="form-control" placeholder="Re-enter password (min 8 chars)" autocomplete="new-password">
+          </div>
+
+          <button type="submit" id="login-submit-btn" class="btn btn-primary btn-lg" style="width:100%;">
+            <i data-lucide="log-in"></i>
+            <span>Sign In to Dashboard</span>
+          </button>
+        </form>
+
+        <div class="auth-footer-note">
+          <span>Role-enforced Firebase Auth</span>
+          <span class="badge badge-navy">Admin Access Only</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-functions-compat.js"></script>
+  <script src="/js/firebase-config.js"></script>
+  <script src="/js/api-fallback.js"></script>
+  <script src="/js/ui-utils.js"></script>
+  <script src="/js/auth.js"></script>
+  <script>
+    (function () {
+      const { showToast, refreshIcons, initTheme } = window.VyronixUI;
+      const {
+        checkAdminAccountStatus,
+        claimAdminFirstPassword,
+        signInAdmin,
+        verifyAdminUser,
+        sendAdminPasswordReset
+      } = window.VyronixAuth;
+
+      initTheme();
+      refreshIcons();
+
+      const alertBox = document.getElementById('login-alert');
+      const alertText = document.getElementById('login-alert-text');
+      const firstLoginBanner = document.getElementById('first-login-banner');
+      const confirmGroup = document.getElementById('login-confirm-group');
+      const confirmInput = document.getElementById('login-confirm-password');
+      const passwordLabel = document.getElementById('login-password-label');
+      const form = document.getElementById('admin-login-form');
+      const emailInput = document.getElementById('login-email');
+      const passwordInput = document.getElementById('login-password');
+      const submitBtn = document.getElementById('login-submit-btn');
+
+      let isFirstLoginMode = false;
+      let lastCheckedEmail = '';
+
+      function showError(msg) {
+        alertText.textContent = msg;
+        alertBox.classList.remove('hidden');
+      }
+
+      function setFirstLoginUI(enabled) {
+        isFirstLoginMode = enabled;
+        firstLoginBanner.classList.toggle('hidden', !enabled);
+        confirmGroup.classList.toggle('hidden', !enabled);
+        confirmInput.required = enabled;
+        passwordLabel.innerHTML = enabled
+          ? 'Choose Permanent Password <span class="req">*</span>'
+          : 'Password <span class="req">*</span>';
+        passwordInput.setAttribute('autocomplete', enabled ? 'new-password' : 'current-password');
+        submitBtn.innerHTML = enabled
+          ? '<i data-lucide="key-round"></i><span>Set Permanent Password &amp; Sign In</span>'
+          : '<i data-lucide="log-in"></i><span>Sign In to Dashboard</span>';
+        refreshIcons(submitBtn);
+      }
+
+      async function inspectEmailStatus(email) {
+        const normalized = (email || '').trim().toLowerCase();
+        if (!normalized || !normalized.includes('@')) {
+          setFirstLoginUI(false);
+          return null;
+        }
+        if (normalized === lastCheckedEmail) return null;
+        lastCheckedEmail = normalized;
+        try {
+          const status = await checkAdminAccountStatus(normalized);
+          if (status && status.authorized && !status.passwordSet) {
+            setFirstLoginUI(true);
+          } else {
+            setFirstLoginUI(false);
+          }
+          return status;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('error') === 'unauthorized') {
+        showError('Your account is not authorized to access the Vyronix Labs administrative portal.');
+      }
+
+      window.VyronixFirebase.auth.onAuthStateChanged(async (user) => {
+        if (user) {
+          try {
+            const admin = await verifyAdminUser(user);
+            if (admin) {
+              window.location.replace('/pages/dashboard.html');
+            }
+          } catch (e) { /* stay */ }
+        }
+      });
+
+      emailInput.addEventListener('blur', () => {
+        inspectEmailStatus(emailInput.value);
+      });
+
+      document.getElementById('toggle-password-btn').addEventListener('click', () => {
+        const isPwd = passwordInput.type === 'password';
+        passwordInput.type = isPwd ? 'text' : 'password';
+      });
+
+      document.getElementById('forgot-password-btn').addEventListener('click', async () => {
+        const email = emailInput.value.trim();
+        if (!email) {
+          showError('Enter your administrator email address first to receive a password reset link.');
+          emailInput.focus();
+          return;
+        }
+        try {
+          await sendAdminPasswordReset(email);
+          showToast({ title: 'Reset Link Sent', message: 'Check your inbox if the email matches an authorized admin account.', type: 'success' });
+        } catch (err) {
+          showError(err.message || 'Could not send reset email.');
+        }
+      });
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        alertBox.classList.add('hidden');
+
+        const email = emailInput.value.trim().toLowerCase();
+        const password = passwordInput.value;
+        if (!email || !password) {
+          showError('Please enter both email and password.');
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span>Verifying...</span>';
+
+        try {
+          const status = await checkAdminAccountStatus(email);
+          if (!status || !status.authorized) {
+            throw new Error('Access denied. Only pre-authorized CEO and Co-Founder accounts may sign in.');
+          }
+
+          if (!status.passwordSet) {
+            if (!isFirstLoginMode) {
+              setFirstLoginUI(true);
+              submitBtn.disabled = false;
+              passwordInput.focus();
+              return;
+            }
+            if (password.length < 8) {
+              throw new Error('Password must be at least 8 characters long.');
+            }
+            if (password !== confirmInput.value) {
+              throw new Error('Passwords do not match. Please confirm your permanent password.');
+            }
+
+            const { profile } = await claimAdminFirstPassword(email, password);
+            showToast({ title: 'Permanent Password Activated', message: `Welcome, ${profile.displayName}`, type: 'success' });
+            window.location.replace('/pages/dashboard.html');
+            return;
+          }
+
+          if (isFirstLoginMode) {
+            setFirstLoginUI(false);
+          }
+
+          const { profile } = await signInAdmin(email, password);
+          showToast({ title: `Welcome, ${profile.displayName}`, message: 'Redirecting to dashboard...', type: 'success' });
+          window.location.replace('/pages/dashboard.html');
+        } catch (err) {
+          showError(err.message || 'Invalid credentials or unauthorized account.');
+          submitBtn.disabled = false;
+          setFirstLoginUI(isFirstLoginMode);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Candidates — VYRONIX INTERVIEWOS</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+    <aside id="app-sidebar" class="app-sidebar"></aside>
+
+    <div class="app-main">
+      <header id="app-topbar" class="app-topbar"></header>
+
+      <main class="app-content">
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <input type="search" id="cand-search-input" class="form-control" style="width:240px;" placeholder="Search name, email, role...">
+            <select id="cand-status-filter" class="form-select" style="width:155px;">
+              <option value="all">All Statuses</option>
+              <option value="scheduled">Scheduled</option>
+              <option value="in_progress">In Progress</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+            <select id="cand-decision-filter" class="form-select" style="width:180px;">
+              <option value="all">All Decisions</option>
+              <option value="Pending">Pending</option>
+              <option value="Selected">Selected</option>
+              <option value="On Hold">On Hold</option>
+              <option value="Rejected">Rejected</option>
+              <option value="Further Interview Required">Further Interview</option>
+            </select>
+            <select id="cand-sort-select" class="form-select" style="width:165px;">
+              <option value="date_desc">Latest Interview</option>
+              <option value="name_asc">Name (A–Z)</option>
+              <option value="warnings_desc">Highest Warnings</option>
+              <option value="decision_asc">Decision</option>
+            </select>
+          </div>
+          <div class="toolbar-group">
+            <button type="button" id="export-candidates-csv-btn" class="btn btn-navy btn-sm">
+              <i data-lucide="download"></i><span>Export CSV</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Candidate</th>
+                  <th>Position &amp; Dept</th>
+                  <th>Interview Date</th>
+                  <th>Status</th>
+                  <th>Warnings</th>
+                  <th>Final Decision</th>
+                  <th>Signatures</th>
+                  <th>Profile</th>
+                </tr>
+              </thead>
+              <tbody id="candidates-tbody">
+                <tr><td colspan="8"><div class="skeleton" style="height:40px;"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- CANDIDATE PROFILE MODAL -->
+  <div id="candidate-profile-modal" class="modal-backdrop hidden">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3 id="cp-modal-title">Candidate Profile</h3>
+        <button type="button" class="btn btn-ghost btn-icon" data-close-cp-modal><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body" id="candidate-profile-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-cp-modal>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-functions-compat.js"></script>
+  <script src="/js/firebase-config.js"></script>
+  <script src="/js/api-fallback.js"></script>
+  <script src="/js/ui-utils.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/notifications.js"></script>
+  <script src="/js/admin-shell.js"></script>
+  <script src="/js/candidates.js"></script>
+</body>
+</html>
