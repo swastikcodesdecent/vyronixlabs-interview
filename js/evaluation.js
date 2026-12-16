@@ -90,8 +90,8 @@
       db.collection('interviews').doc(interviewId).get(),
       db.collection('interviewSessions').doc(interviewId).get(),
       db.collection('evaluations').doc(interviewId).get(),
-      db.collection('finalApprovals').where('interviewId', '==', interviewId).orderBy('decisionVersion', 'desc').get(),
-      db.collection('interviewEvents').where('interviewId', '==', interviewId).orderBy('timestamp', 'desc').get()
+      db.collection('finalApprovals').where('interviewId', '==', interviewId).get(),
+      db.collection('interviewEvents').where('interviewId', '==', interviewId).get()
     ]);
 
     if (!intSnap.exists) {
@@ -99,11 +99,14 @@
       return;
     }
 
+    const { tsToMillis } = global.VyronixUI;
     const interview = intSnap.data();
     const session = sessSnap.exists ? sessSnap.data() : {};
     const evaluation = evalSnap.exists ? evalSnap.data() : null;
-    const approvals = appSnap.docs.map((d) => d.data());
-    const events = evtSnap.docs.map((d) => d.data());
+    const approvals = appSnap.docs.map((d) => d.data())
+      .sort((a, b) => (b.decisionVersion || 0) - (a.decisionVersion || 0) || tsToMillis(b.signedAt) - tsToMillis(a.signedAt));
+    const events = evtSnap.docs.map((d) => d.data())
+      .sort((a, b) => tsToMillis(b.timestamp) - tsToMillis(a.timestamp));
 
     document.getElementById('ed-title').textContent = `${interview.candidateName} — ${interview.position}`;
     document.getElementById('ed-subtitle').textContent = `${interview.interviewId} • ${interview.department} • ${interview.scheduledDate} ${interview.scheduledTime} • Warnings: ${session.warningCount || 0}/3`;
