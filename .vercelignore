@@ -1,0 +1,9 @@
+functions/
+scripts/
+firestore.rules
+firestore.indexes.json
+database.rules.json
+firebase.json
+.firebaserc
+README.md
+New Text Document.txt
